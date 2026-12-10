@@ -552,3 +552,42 @@ form textarea {
 .image-preview.hidden {
   display: none;
 }
+/* Featured / Paid Listing Styling */
+.card.featured-card {
+  border: 2px solid #f59e0b;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.12);
+}
+
+.featured-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #b45309;
+  margin-left: 0.4rem;
+}
+
+/* Admin Panel Specific Styles */
+.admin-login-box {
+  max-width: 400px;
+  margin: 4rem auto;
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.btn-approve { background: #16a34a; color: #fff; border: none; padding: 0.45rem 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+.btn-feature { background: #f59e0b; color: #fff; border: none; padding: 0.45rem 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+.btn-delete  { background: #dc2626; color: #fff; border: none; padding: 0.45rem 0.75rem; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
+.status-pill { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; }
+.status-pending { background: #fee2e2; color: #b91c1c; }
+.status-approved { background: #dcfce7; color: #15803d; }

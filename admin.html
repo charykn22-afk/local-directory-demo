@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | CityConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">City<span>Connect</span> Admin</a>
+      <button id="logoutBtn" class="btn-primary hidden">Logout</button>
+    </div>
+  </header>
+
+  <!-- Admin Login View -->
+  <section id="loginSection" class="container">
+    <div class="admin-login-box">
+      <h2 style="margin-bottom: 1rem;">Admin Login</h2>
+      <form id="adminLoginForm">
+        <label>Email
+          <input type="email" id="adminEmail" required placeholder="admin@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="adminPassword" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn-primary full-width">Sign In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard View -->
+  <main id="dashboardSection" class="container main-section hidden">
+    <div class="results-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 id="adminStats">Loading listings...</h2>
+      <a href="index.html" style="color: var(--primary); font-weight:600; text-decoration:none;">← View Live Site</a>
+    </div>
+    <div id="adminGrid" class="listings-grid"></div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

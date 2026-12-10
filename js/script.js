@@ -97,9 +97,11 @@ async function loadBusinesses() {
     return;
   }
 
-  const { data, error } = await supabaseClient
+ const { data, error } = await supabaseClient
     .from("businesses")
     .select("*")
+    .eq("is_approved", true)
+    .order("is_featured", { ascending: false })
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -138,7 +140,7 @@ function renderListings() {
         biz.maps_url || `https://maps.google.com/?q=${encodeURIComponent(biz.name + " " + biz.area)}`;
 
       return `
-        <article class="card">
+       <article class="card ${biz.is_featured ? "featured-card" : ""}">
           <img
             src="${imgSrc}"
             alt="${biz.name}"
@@ -149,9 +151,12 @@ function renderListings() {
           <div class="card-body">
             <div>
               <div class="card-top">
-                <span class="badge">${biz.category}</span>
-                <span class="rating">★ ${biz.rating || "5.0"}</span>
-              </div>
+  <div>
+    <span class="badge">${biz.category}</span>
+    ${biz.is_featured ? `<span class="featured-badge">★ Featured</span>` : ""}
+  </div>
+  <span class="rating">★ ${biz.rating || "5.0"}</span>
+</div>
               <h3>${biz.name}</h3>
               <p class="area">📍 ${biz.area}</p>
               <p class="desc">${biz.description}</p>
@@ -274,7 +279,11 @@ addBusinessForm.addEventListener("submit", async (e) => {
         .select();
 
       if (error) throw error;
-      businesses.unshift(data[0]);
+     if (supabaseClient) {
+      const { error } = await supabaseClient.from("businesses").insert([newBiz]);
+      if (error) throw error;
+      alert("Thank you! Your business has been submitted and will appear once approved by the admin.");
+    }
     } else {
       businesses.unshift(newBiz);
     }
