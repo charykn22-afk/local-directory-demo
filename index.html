@@ -17,13 +17,18 @@
     </div>
   </header>
 
-  <!-- Hero & Search -->
-  <section class="hero">
-    <div class="container">
-      <h1>Find Trusted Local Businesses Near You</h1>
-      <p>Discover top-rated shops, clinics, restaurants, and services in your city.</p>
+  <!-- Hero & Search Section -->
+<section class="hero">
+  <div class="container hero-container">
+    
+    <!-- Left Column: Content & Search -->
+    <div class="hero-left">
+      <h1 class="hero-title">Find Trusted Local Businesses Near You</h1>
+      <p class="hero-subtitle">Discover top-rated shops, clinics, restaurants, and services in your city.</p>
 
+      <!-- Search Box -->
       <div class="search-box">
+        <span class="search-icon">🔍</span>
         <input
           type="text"
           id="searchInput"
@@ -32,7 +37,7 @@
         <button id="clearSearchBtn" class="btn-clear" title="Clear search">✕</button>
       </div>
 
-      <!-- Category Filters -->
+      <!-- Category Filters (Single Clean Row) -->
       <div class="category-bar" id="categoryBar">
         <button class="cat-btn active" data-category="All">All</button>
         <button class="cat-btn" data-category="Furniture">Furniture</button>
@@ -40,9 +45,25 @@
         <button class="cat-btn" data-category="Food">Food & Cafes</button>
         <button class="cat-btn" data-category="Services">Home Services</button>
       </div>
-    </div>
-  </section>
 
+      <!-- Trust Badge -->
+      <div class="trust-badge">
+        <span class="star-icon">★</span> 4.8+ Top Rated &bull; 100% Verified Local Businesses
+      </div>
+    </div>
+
+    <!-- Right Column: Local Business Imagery -->
+    <div class="hero-right">
+      <img
+        src="images/hero-illustration.webp"
+        alt="Local Businesses Directory Illustration"
+        class="hero-img"
+        loading="eager"
+      />
+    </div>
+
+  </div>
+</section>
   <!-- Business Listings Grid -->
   <main class="container main-section">
     <div class="results-header">
