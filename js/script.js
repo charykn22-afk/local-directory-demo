@@ -86,6 +86,8 @@ const openModalBtn = document.getElementById("openModalBtn");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const addBusinessForm = document.getElementById("addBusinessForm");
 const submitBtn = document.getElementById("submitBtn");
+const bizImageFile = document.getElementById("bizImageFile");
+const imagePreview = document.getElementById("imagePreview");
 
 // Fetch businesses from Supabase
 async function loadBusinesses() {
@@ -188,45 +190,106 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.classList.add("hidden");
 });
 
-// Save New Business Permanently to Supabase
+// Show live preview when a user selects a photo from their phone
+bizImageFile.addEventListener("change", () => {
+  const file = bizImageFile.files[0];
+  if (file) {
+    imagePreview.src = URL.createObjectURL(file);
+    imagePreview.classList.remove("hidden");
+  } else {
+    imagePreview.src = "";
+    imagePreview.classList.add("hidden");
+  }
+});
+
+// Resize & convert phone photo to lightweight WebP before uploading
+function compressToWebP(file, maxWidth = 800, quality = 0.75) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxWidth / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error("WebP conversion failed"))),
+        "image/webp",
+        quality
+      );
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+// Save New Business + Photo Permanently to Supabase
 addBusinessForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   submitBtn.disabled = true;
-  submitBtn.textContent = "Saving...";
+  submitBtn.textContent = "Uploading & Saving...";
 
-  const newBiz = {
-    name: document.getElementById("bizName").value.trim(),
-    category: document.getElementById("bizCategory").value,
-    area: document.getElementById("bizArea").value.trim(),
-    phone: document.getElementById("bizPhone").value.trim(),
-    maps_url: document.getElementById("bizMaps").value.trim() || null,
-    image_url: document.getElementById("bizImage").value.trim() || "images/default.webp",
-    description: document.getElementById("bizDesc").value.trim(),
-    rating: "5.0"
-  };
+  let uploadedImageUrl = "images/default.webp";
+  const selectedFile = bizImageFile.files[0];
 
-  if (supabaseClient) {
-    const { data, error } = await supabaseClient
-      .from("businesses")
-      .insert([newBiz])
-      .select();
+  try {
+    if (selectedFile && supabaseClient) {
+      // Compress to WebP so phone photos stay fast and lightweight
+      const webpBlob = await compressToWebP(selectedFile);
+      const fileName = `biz-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;
 
-    if (error) {
-      alert("Error saving business: " + error.message);
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Add to Directory";
-      return;
+      const { error: uploadError } = await supabaseClient.storage
+        .from("business-photos")
+        .upload(fileName, webpBlob, {
+          contentType: "image/webp",
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabaseClient.storage
+        .from("business-photos")
+        .getPublicUrl(fileName);
+
+      uploadedImageUrl = urlData.publicUrl;
     }
-    businesses.unshift(data[0]);
-  } else {
-    businesses.unshift(newBiz);
-  }
 
-  addBusinessForm.reset();
-  modal.classList.add("hidden");
-  submitBtn.disabled = false;
-  submitBtn.textContent = "Add to Directory";
-  renderListings();
+    const newBiz = {
+      name: document.getElementById("bizName").value.trim(),
+      category: document.getElementById("bizCategory").value,
+      area: document.getElementById("bizArea").value.trim(),
+      phone: document.getElementById("bizPhone").value.trim(),
+      maps_url: document.getElementById("bizMaps").value.trim() || null,
+      image_url: uploadedImageUrl,
+      description: document.getElementById("bizDesc").value.trim(),
+      rating: "5.0"
+    };
+
+    if (supabaseClient) {
+      const { data, error } = await supabaseClient
+        .from("businesses")
+        .insert([newBiz])
+        .select();
+
+      if (error) throw error;
+      businesses.unshift(data[0]);
+    } else {
+      businesses.unshift(newBiz);
+    }
+
+    addBusinessForm.reset();
+    imagePreview.src = "";
+    imagePreview.classList.add("hidden");
+    modal.classList.add("hidden");
+    renderListings();
+  } catch (err) {
+    alert("Error saving business: " + err.message);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Add to Directory";
+  }
 });
 
 // Initial Load

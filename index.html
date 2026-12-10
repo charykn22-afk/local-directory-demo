@@ -100,8 +100,9 @@
         <label>Google Maps Link (Optional)
           <input type="url" id="bizMaps" placeholder="https://maps.google.com/?q=..." />
         </label>
-        <label>WebP Image URL (Optional)
-          <input type="text" id="bizImage" placeholder="images/default.webp or https://..." />
+        <label>Business Photo (Optional)
+          <input type="file" id="bizImageFile" accept="image/*" />
+          <img id="imagePreview" class="image-preview hidden" alt="Selected photo preview" />
         </label>
         <label>Short Description
           <textarea id="bizDesc" rows="2" required placeholder="What products or services do you offer?"></textarea>
