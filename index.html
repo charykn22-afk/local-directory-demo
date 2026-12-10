@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityConnect | Local Business Directory</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">City<span>Connect</span></a>
+      <button id="openModalBtn" class="btn-primary">+ List Your Business</button>
+    </div>
+  </header>
+
+  <!-- Hero & Search -->
+  <section class="hero">
+    <div class="container">
+      <h1>Find Trusted Local Businesses Near You</h1>
+      <p>Discover top-rated shops, clinics, restaurants, and services in your city.</p>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by business name, service, or area (e.g., Furniture, Hanamkonda)..."
+        />
+        <button id="clearSearchBtn" class="btn-clear" title="Clear search">✕</button>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="category-bar" id="categoryBar">
+        <button class="cat-btn active" data-category="All">All</button>
+        <button class="cat-btn" data-category="Furniture">Furniture</button>
+        <button class="cat-btn" data-category="Healthcare">Healthcare</button>
+        <button class="cat-btn" data-category="Food">Food & Cafes</button>
+        <button class="cat-btn" data-category="Services">Home Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Listings Grid -->
+  <main class="container main-section">
+    <div class="results-header">
+      <h2 id="resultsCount">Showing 6 Businesses</h2>
+    </div>
+    <div id="listingsGrid" class="listings-grid">
+      <!-- Cards injected dynamically by js/script.js -->
+    </div>
+  </main>
+
+  <!-- Add Business Modal -->
+  <div id="businessModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>List Your Business</h3>
+        <button id="closeModalBtn" class="close-btn">✕</button>
+      </div>
+      <form id="addBusinessForm">
+        <label>Business Name
+          <input type="text" id="bizName" required placeholder="e.g., Sri Lakshmi Electronics" />
+        </label>
+        <label>Category
+          <select id="bizCategory" required>
+            <option value="Furniture">Furniture</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Food">Food & Cafes</option>
+            <option value="Services">Home Services</option>
+          </select>
+        </label>
+        <label>Area / Location
+          <input type="text" id="bizArea" required placeholder="e.g., Hanamkonda, Warangal" />
+        </label>
+        <label>Phone / WhatsApp Number
+          <input type="tel" id="bizPhone" required placeholder="e.g., 919876543210" />
+        </label>
+        <label>Short Description
+          <textarea id="bizDesc" rows="2" required placeholder="What products or services do you offer?"></textarea>
+        </label>
+        <button type="submit" class="btn-primary full-width">Add to Directory</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 CityConnect Local Directory. Built for local businesses.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
