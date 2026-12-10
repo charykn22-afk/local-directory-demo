@@ -1,12 +1,12 @@
 // 1. Supabase Configuration (Paste your keys from Supabase Project Settings -> API)
-const SUPABASE_URL = "cuhcvlrilmalykzbsvon";
+const SUPABASE_URL = "https://cuhcvlrilmalykzbsvon.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_xTxDR0ow-YoqWJ83NXMYxw_5LjsNbDH";
 
 const isSupabaseConfigured =
-  SUPABASE_URL !== "cuhcvlrilmalykzbsvon" && sb_publishable_xTxDR0ow-YoqWJ83NXMYxw_5LjsNbDH !== "YOUR_SUPABASE_PUBLISHABLE_KEY";
+  SUPABASE_URL !== "https://cuhcvlrilmalykzbsvon.supabase.co/rest/v1/" && SUPABASE_KEY !== "sb_publishable_xTxDR0ow-YoqWJ83NXMYxw_5LjsNbDH";
 
 const supabaseClient = isSupabaseConfigured
-  ? window.supabase.createClient(cuhcvlrilmalykzbsvon, sb_publishable_xTxDR0ow-YoqWJ83NXMYxw_5LjsNbDH)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
 
 // Fallback demo listings (used if Supabase isn't connected yet or table is empty)
