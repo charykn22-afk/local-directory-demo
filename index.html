@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CityConnect | Local Business Directory</title>
   <link rel="stylesheet" href="css/style.css" />
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <!-- Header -->
@@ -44,11 +46,9 @@
   <!-- Business Listings Grid -->
   <main class="container main-section">
     <div class="results-header">
-      <h2 id="resultsCount">Showing 6 Businesses</h2>
+      <h2 id="resultsCount">Loading businesses...</h2>
     </div>
-    <div id="listingsGrid" class="listings-grid">
-      <!-- Cards injected dynamically by js/script.js -->
-    </div>
+    <div id="listingsGrid" class="listings-grid"></div>
   </main>
 
   <!-- Add Business Modal -->
@@ -76,10 +76,16 @@
         <label>Phone / WhatsApp Number
           <input type="tel" id="bizPhone" required placeholder="e.g., 919876543210" />
         </label>
+        <label>Google Maps Link (Optional)
+          <input type="url" id="bizMaps" placeholder="https://maps.google.com/?q=..." />
+        </label>
+        <label>WebP Image URL (Optional)
+          <input type="text" id="bizImage" placeholder="images/default.webp or https://..." />
+        </label>
         <label>Short Description
           <textarea id="bizDesc" rows="2" required placeholder="What products or services do you offer?"></textarea>
         </label>
-        <button type="submit" class="btn-primary full-width">Add to Directory</button>
+        <button type="submit" id="submitBtn" class="btn-primary full-width">Add to Directory</button>
       </form>
     </div>
   </div>
