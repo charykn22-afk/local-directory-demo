@@ -447,6 +447,8 @@ body {
   background: #fff;
   width: 100%;
   max-width: 440px;
+  max-height: 90vh;      /* Keeps the modal inside the screen */
+  overflow-y: auto;      /* Adds a scrollbar inside the modal if needed */
   border-radius: 12px;
   padding: 1.5rem;
 }
